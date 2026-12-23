@@ -39,18 +39,17 @@ export default function Hero({ isReady = false }) {
             0.05
           );
 
-          // Lapisan 2: Foto Subjek Cutout di depan (tetap opacity 100%, hanya gerak & scale halus)
+          // Lapisan 2: Foto Subjek Cutout di depan (tetap opacity 100%, posisi stabil tanpa turun setelah animasi)
           tl.fromTo(
             '.hero-subject-img',
-            { y: 28, scale: 1.05 },
+            { scale: 1.04 },
             {
-              y: 0,
               scale: 1,
-              duration: 1.2,
+              duration: 1.15,
               ease: MOTION_EASE.editorial,
-              clearProps: 'transform,scale'
+              clearProps: 'scale'
             },
-            0.25
+            0.22
           );
 
           // Lapisan 3: Elemen pendukung (Label Bawah & Indikator Scroll)

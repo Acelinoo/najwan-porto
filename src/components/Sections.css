@@ -173,6 +173,93 @@
   display: inline-block;
 }
 
+/* About Frame Slider Controls (Menggantikan Minat & Ketertarikan) */
+.about-slider-controls {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.about-slider-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.about-slider-counter {
+  font-family: monospace, var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-red);
+  flex-shrink: 0;
+}
+
+.about-slider-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.about-slider-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.about-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.about-slider-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background-color: rgba(12, 12, 12, 0.22);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.about-slider-dot.is-active {
+  width: 18px;
+  background-color: var(--text-dark);
+}
+
+.about-slider-arrows {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.about-slide-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-medium);
+  border-radius: 50%;
+  color: var(--text-dark);
+  background-color: rgba(12, 12, 12, 0.03);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.about-slide-btn:hover {
+  background-color: var(--text-dark);
+  color: #ffffff;
+  border-color: var(--text-dark);
+}
+
 /* Narrative Story Column */
 .about-narrative-col {
   display: flex;

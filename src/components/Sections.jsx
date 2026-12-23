@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -11,10 +11,42 @@ gsap.registerPlugin(ScrollTrigger);
 
 
 
+const ABOUT_SLIDES = [
+  {
+    id: 'najwan',
+    src: '/najwan-vespa.png',
+    webp: '/najwan-vespa.webp',
+    badge: 'ARSIP PERSONAL',
+    label: 'Najwan Farisan',
+    alt: 'Najwan di atas sepeda motor Vespa klasik'
+  },
+  {
+    id: 'music',
+    src: '/about-classic-music.jpg',
+    badge: 'CLASSIC MUSIC',
+    label: 'Musik Klasik & 90-an',
+    alt: 'Turntable vinyl klasik dan pemutar musik era 1990-an'
+  },
+  {
+    id: 'vespa',
+    src: '/gallery/vespa-roadside-scenic.png',
+    badge: 'VESPA KLASIK',
+    label: 'Vespa & Classic Scooter',
+    alt: 'Sepeda motor Vespa klasik di tepi jalan'
+  }
+];
+
 export default function Sections({ onOpenGallery }) {
   const wrapperRef = useRef(null);
+  const [aboutSlide, setAboutSlide] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+
+  const activeSlide = ABOUT_SLIDES[aboutSlide];
+  const handlePrevSlide = () =>
+    setAboutSlide((prev) => (prev === 0 ? ABOUT_SLIDES.length - 1 : prev - 1));
+  const handleNextSlide = () =>
+    setAboutSlide((prev) => (prev === ABOUT_SLIDES.length - 1 ? 0 : prev + 1));
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText('marchelinokurniawan321@gmail.com');
@@ -373,14 +405,16 @@ export default function Sections({ onOpenGallery }) {
                 Najwan Farisan
               </h3>
 
-              {/* Editorial Visual Media Frame */}
+              {/* Editorial Visual Media Frame with 3-Slide Switcher */}
               <div className="about-visual-frame">
                 <div className="about-image-wrapper">
-                  <picture>
-                    <source srcSet="/najwan-vespa.webp" type="image/webp" />
+                  <picture key={activeSlide.id}>
+                    {activeSlide.webp && (
+                      <source srcSet={activeSlide.webp} type="image/webp" />
+                    )}
                     <img
-                      src="/najwan-vespa.png"
-                      alt="Najwan di atas sepeda motor Vespa klasik"
+                      src={activeSlide.src}
+                      alt={activeSlide.alt}
                       className="about-featured-img"
                       loading="lazy"
                       decoding="async"
@@ -390,7 +424,51 @@ export default function Sections({ onOpenGallery }) {
                   </picture>
                   <div className="about-image-badge">
                     <span className="about-badge-dot" />
-                    <span className="about-badge-text">ARSIP PERSONAL</span>
+                    <span className="about-badge-text">{activeSlide.badge}</span>
+                  </div>
+                </div>
+
+                <div className="about-slider-controls">
+                  <div className="about-slider-meta">
+                    <span className="about-slider-counter">
+                      0{aboutSlide + 1} / 0{ABOUT_SLIDES.length}
+                    </span>
+                    <span className="about-slider-label">{activeSlide.label}</span>
+                  </div>
+
+                  <div className="about-slider-actions">
+                    <div className="about-slider-dots" role="tablist" aria-label="Pilih foto">
+                      {ABOUT_SLIDES.map((slide, idx) => (
+                        <button
+                          key={slide.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={aboutSlide === idx}
+                          aria-label={`Tampilkan ${slide.label}`}
+                          className={`about-slider-dot ${aboutSlide === idx ? 'is-active' : ''}`}
+                          onClick={() => setAboutSlide(idx)}
+                        />
+                      ))}
+                    </div>
+
+                    <div className="about-slider-arrows">
+                      <button
+                        type="button"
+                        className="about-slide-btn"
+                        onClick={handlePrevSlide}
+                        aria-label="Foto sebelumnya"
+                      >
+                        <ChevronLeft size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        className="about-slide-btn"
+                        onClick={handleNextSlide}
+                        aria-label="Foto berikutnya"
+                      >
+                        <ChevronRight size={16} />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
