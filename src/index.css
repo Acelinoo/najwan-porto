@@ -35,6 +35,13 @@ html {
   color: var(--text-dark);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -45,6 +52,8 @@ body {
   overflow-x: hidden;
   position: relative;
   min-height: 100vh;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 /* Subtle editorial paper grain texture (compositor-promoted to avoid scroll repaint) */
