@@ -124,7 +124,15 @@
 .gallery-filters {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
+}
+
+.gallery-filter-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .gallery-filter-pill {
@@ -143,6 +151,74 @@
   background-color: var(--text-dark);
   color: #ffffff;
   border-color: var(--text-dark);
+}
+
+.gallery-cat-remove {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--accent-red);
+  background-color: rgba(209, 44, 38, 0.08);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gallery-cat-remove:hover {
+  background-color: var(--accent-red);
+  color: #ffffff;
+}
+
+.gallery-cat-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px dashed var(--border-dark);
+  border-radius: 99px;
+  color: var(--text-dark);
+  transition: background-color 0.2s ease;
+}
+
+.gallery-cat-add-btn:hover {
+  background-color: rgba(12, 12, 12, 0.06);
+}
+
+.gallery-cat-add-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gallery-cat-input {
+  width: 140px;
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  border: 1px solid var(--border-dark);
+  border-radius: 99px;
+  background-color: #ffffff;
+  color: var(--text-dark);
+}
+
+.gallery-cat-save-btn {
+  padding: 6px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 99px;
+  background-color: var(--text-dark);
+  color: #ffffff;
+}
+
+.gallery-cat-cancel-btn {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
 }
 
 .gallery-upload-trigger {

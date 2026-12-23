@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowLeft, Lock, Unlock, Upload, Trash2, X, ChevronLeft, ChevronRight, ImagePlus } from 'lucide-react';
+import { ArrowLeft, Lock, Unlock, Upload, Trash2, X, ChevronLeft, ChevronRight, ImagePlus, Plus } from 'lucide-react';
 import './GalleryPage.css';
 
 const MAX_PHOTOS = 24;
@@ -84,7 +84,19 @@ const DEFAULT_GALLERY_PHOTOS = [
   }
 ];
 
-const CATEGORIES = ['Semua', 'Vespa', 'Street', 'Portrait', 'Landscape'];
+const DEFAULT_CATEGORIES = ['Vespa', 'Street', 'Portrait', 'Landscape'];
+const CATEGORIES_STORAGE_KEY = 'najwan_gallery_categories';
+
+function loadStoredCategories() {
+  try {
+    const raw = localStorage.getItem(CATEGORIES_STORAGE_KEY);
+    if (!raw) return DEFAULT_CATEGORIES;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_CATEGORIES;
+  } catch {
+    return DEFAULT_CATEGORIES;
+  }
+}
 
 function openGalleryDB() {
   return new Promise((resolve, reject) => {
@@ -169,15 +181,18 @@ function compressImageToWebP(file) {
 
 export default function GalleryPage({ onBack }) {
   const [photos, setPhotos] = useState(DEFAULT_GALLERY_PHOTOS);
+  const [categories, setCategories] = useState(loadStoredCategories);
   const [activeCategory, setActiveCategory] = useState('Semua');
   const [isCreatorMode, setIsCreatorMode] = useState(false);
+  const [showAddCategory, setShowAddCategory] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState('');
   const [showPinModal, setShowPinModal] = useState(false);
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
 
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [uploadTitle, setUploadTitle] = useState('');
-  const [uploadCategory, setUploadCategory] = useState('Vespa');
+  const [uploadCategory, setUploadCategory] = useState(() => loadStoredCategories()[0] || 'Vespa');
   const [uploadMeta, setUploadMeta] = useState('35MM / ARCHIVE');
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState('');
@@ -301,6 +316,41 @@ export default function GalleryPage({ onBack }) {
     }
   };
 
+  const handleAddCategory = (e) => {
+    e.preventDefault();
+    const trimmed = newCategoryName.trim();
+    if (!trimmed) return;
+    const exists = categories.some((c) => c.toLowerCase() === trimmed.toLowerCase());
+    if (exists) {
+      setNewCategoryName('');
+      setShowAddCategory(false);
+      return;
+    }
+    const updated = [...categories, trimmed];
+    setCategories(updated);
+    localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(updated));
+    setUploadCategory(trimmed);
+    setNewCategoryName('');
+    setShowAddCategory(false);
+  };
+
+  const handleDeleteCategory = (cat) => {
+    if (categories.length <= 1) {
+      window.alert('Minimal harus ada 1 kategori.');
+      return;
+    }
+    if (!window.confirm(`Hapus kategori "${cat}"? Foto tetap tersimpan di tab Semua.`)) return;
+    const updated = categories.filter((c) => c !== cat);
+    setCategories(updated);
+    localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(updated));
+    if (activeCategory === cat) {
+      setActiveCategory('Semua');
+    }
+    if (uploadCategory === cat) {
+      setUploadCategory(updated[0] || '');
+    }
+  };
+
   const openLightbox = (index) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(null);
   const prevLightbox = () =>
@@ -351,18 +401,79 @@ export default function GalleryPage({ onBack }) {
         {/* Filter & Upload Toolbar */}
         <div className="gallery-toolbar">
           <div className="gallery-filters" role="tablist" aria-label="Filter kategori foto">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={activeCategory === cat}
-                className={`gallery-filter-pill ${activeCategory === cat ? 'is-active' : ''}`}
-                onClick={() => setActiveCategory(cat)}
-              >
-                {cat}
-              </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === 'Semua'}
+              className={`gallery-filter-pill ${activeCategory === 'Semua' ? 'is-active' : ''}`}
+              onClick={() => setActiveCategory('Semua')}
+            >
+              Semua
+            </button>
+
+            {categories.map((cat) => (
+              <div key={cat} className="gallery-filter-item">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCategory === cat}
+                  className={`gallery-filter-pill ${activeCategory === cat ? 'is-active' : ''}`}
+                  onClick={() => setActiveCategory(cat)}
+                >
+                  {cat}
+                </button>
+                {isCreatorMode && (
+                  <button
+                    type="button"
+                    className="gallery-cat-remove"
+                    onClick={() => handleDeleteCategory(cat)}
+                    title={`Hapus kategori ${cat}`}
+                    aria-label={`Hapus kategori ${cat}`}
+                  >
+                    <X size={12} />
+                  </button>
+                )}
+              </div>
             ))}
+
+            {isCreatorMode && (
+              showAddCategory ? (
+                <form onSubmit={handleAddCategory} className="gallery-cat-add-form">
+                  <input
+                    type="text"
+                    value={newCategoryName}
+                    onChange={(e) => setNewCategoryName(e.target.value)}
+                    placeholder="Nama kategori..."
+                    className="gallery-cat-input"
+                    maxLength={24}
+                    autoFocus
+                  />
+                  <button type="submit" className="gallery-cat-save-btn">
+                    Tambah
+                  </button>
+                  <button
+                    type="button"
+                    className="gallery-cat-cancel-btn"
+                    onClick={() => {
+                      setShowAddCategory(false);
+                      setNewCategoryName('');
+                    }}
+                    aria-label="Batal"
+                  >
+                    <X size={14} />
+                  </button>
+                </form>
+              ) : (
+                <button
+                  type="button"
+                  className="gallery-cat-add-btn"
+                  onClick={() => setShowAddCategory(true)}
+                >
+                  <Plus size={13} />
+                  <span>Kategori</span>
+                </button>
+              )
+            )}
           </div>
 
           {isCreatorMode && (
@@ -524,7 +635,7 @@ export default function GalleryPage({ onBack }) {
                     onChange={(e) => setUploadCategory(e.target.value)}
                     className="gallery-input"
                   >
-                    {CATEGORIES.filter((c) => c !== 'Semua').map((c) => (
+                    {categories.map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
                   </select>
