@@ -172,7 +172,7 @@ export default function ScrollShowcase({ onOpenGallery }) {
             <span ref={counterRef} className="showcase-counter">
               01 / {String(ARCHIVE_PHOTOS.length).padStart(2, '0')}
             </span>
-            <h2 className="showcase-headline">MOMEN DALAM BINGKAI.</h2>
+            <h2 className="showcase-headline">ARSIP VISUAL.</h2>
             <p className="showcase-subcopy">
               Dokumentasi perjalanan, potret jalanan, dan arsip visual yang terekam secara autentik.
             </p>
