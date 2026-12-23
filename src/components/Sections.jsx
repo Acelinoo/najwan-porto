@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -45,6 +45,7 @@ export default function Sections({ onOpenGallery }) {
   const { t } = useLanguage();
   const wrapperRef = useRef(null);
   const [aboutSlide, setAboutSlide] = useState(0);
+  const [openJourneyIdx, setOpenJourneyIdx] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
 
@@ -524,9 +525,9 @@ export default function Sections({ onOpenGallery }) {
             </h2>
           </div>
 
-          <div className="journey-editorial-grid">
-            {/* Kolom Kiri: Headline & Deskripsi Pembuka */}
-            <div className="journey-intro-col">
+          <div className="journey-bento-grid">
+            {/* Bento Kiri: Narasi Pembuka */}
+            <div className="journey-bento-card journey-intro-col">
               <h3 className="journey-headline">{t.journey.headline}</h3>
 
               <div className="journey-intro-text">
@@ -541,38 +542,65 @@ export default function Sections({ onOpenGallery }) {
               </div>
             </div>
 
-            {/* Kolom Kanan: Riwayat Pendidikan */}
-            <div className="journey-timeline-col">
+            {/* Bento Kanan: Dropdown Pendidikan & Kelas Industri + Ringkasan Lintas Disiplin */}
+            <div className="journey-bento-stack">
               <div className="journey-timeline-card">
                 <div className="timeline-card-header">
                   <span className="timeline-header-dot" />
                   <span className="timeline-header-tag">{t.journey.eduTag}</span>
                 </div>
 
-                <div className="journey-timeline">
-                  {t.journey.nodes.map((node, idx) => (
-                    <div key={node.title} className="timeline-node">
-                      <div className="timeline-node-aside">
-                        <span className={`node-index ${idx === 1 ? 'node-index-active' : ''}`}>
-                          0{idx + 1}
-                        </span>
-                        {idx === 0 && <div className="node-stem" />}
+                <div className="journey-accordion-list">
+                  {t.journey.nodes.map((node, idx) => {
+                    const isOpen = openJourneyIdx === idx;
+                    const isLatest = idx === t.journey.nodes.length - 1;
+                    return (
+                      <div
+                        key={node.title}
+                        className={`journey-accordion-item ${isOpen ? 'is-open' : ''}`}
+                      >
+                        <button
+                          type="button"
+                          className="journey-accordion-trigger"
+                          aria-expanded={isOpen}
+                          onClick={() => setOpenJourneyIdx(isOpen ? null : idx)}
+                        >
+                          <div className="journey-trigger-left">
+                            <span className={`node-index ${isLatest ? 'node-index-active' : ''}`}>
+                              0{idx + 1}
+                            </span>
+                            <div className="journey-trigger-titles">
+                              <span className="node-category">{node.category}</span>
+                              <h4 className="node-title">{node.title}</h4>
+                            </div>
+                          </div>
+                          <ChevronDown
+                            size={18}
+                            className={`journey-accordion-chevron ${isOpen ? 'is-rotated' : ''}`}
+                          />
+                        </button>
+
+                        <div className="journey-accordion-panel">
+                          <div className="journey-accordion-inner">
+                            {node.paragraphs.map((p, pIdx) => (
+                              <p
+                                key={pIdx}
+                                className={`node-description ${pIdx > 0 ? 'node-sub-description' : ''}`}
+                              >
+                                {p}
+                              </p>
+                            ))}
+                          </div>
+                        </div>
                       </div>
-                      <div className="node-content">
-                        <span className="node-category">{node.category}</span>
-                        <h4 className="node-title">{node.title}</h4>
-                        {node.paragraphs.map((p, pIdx) => (
-                          <p
-                            key={pIdx}
-                            className={`node-description ${pIdx > 0 ? 'node-sub-description' : ''}`}
-                          >
-                            {p}
-                          </p>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
+              </div>
+
+              <div className="journey-bento-summary">
+                <span className="journey-bento-label">{t.journey.bentoLabel}</span>
+                <p className="journey-bento-value">{t.journey.bentoValue}</p>
               </div>
             </div>
           </div>

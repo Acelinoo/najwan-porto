@@ -48,13 +48,22 @@ const TRANSLATIONS = {
         'Saya meyakini bahwa proses belajar merupakan komitmen jangka panjang. Semakin luas wawasan yang dipelajari, semakin besar pula kapasitas seseorang untuk berkembang dan memberikan kontribusi positif bagi lingkungan sekitar.',
         'Setiap individu memiliki titik awal, peluang, dan ritme perkembangan yang berbeda. Hal terpenting adalah menjaga konsistensi dalam belajar, menghargai setiap proses, serta terus berupaya menjadi pribadi yang bermanfaat.'
       ],
-      eduTag: 'PENDIDIKAN',
+      eduTag: 'PENDIDIKAN & INDUSTRI',
+      bentoLabel: 'FOKUS LINTAS DISIPLIN',
+      bentoValue: 'Teknologi • Industri • Pemerintahan',
       nodes: [
         {
           category: 'PENDIDIKAN MENENGAH KEJURUAN',
           title: 'SMK — Rekayasa Perangkat Lunak (RPL)',
           paragraphs: [
             'Menempuh pendidikan kejuruan di bidang Rekayasa Perangkat Lunak dengan mempelajari dasar-dasar pengembangan situs web dan aplikasi. Pengalaman ini membentuk pemahaman awal saya mengenai logika sistem serta rekayasa digital.'
+          ]
+        },
+        {
+          category: 'KELAS INDUSTRI • 1 TAHUN',
+          title: 'PT Nusantech — Program Kelas Industri',
+          paragraphs: [
+            'Mengikuti program kelas industri selama satu tahun di PT Nusantech sebelum melanjutkan pendidikan tinggi. Melalui program ini, saya memperoleh pengalaman langsung mengenai standar kerja industri teknologi, alur pengembangan perangkat lunak, serta kolaborasi tim secara profesional.'
           ]
         },
         {
@@ -178,13 +187,22 @@ const TRANSLATIONS = {
         'I believe learning is a lifelong commitment. The broader the knowledge we pursue, the greater our capacity to grow and contribute meaningfully to the people and communities around us.',
         'Every individual starts from a different place with their own pace and opportunities. What matters most is staying consistent in learning, respecting the process, and striving to remain purposeful.'
       ],
-      eduTag: 'EDUCATION',
+      eduTag: 'EDUCATION & INDUSTRY',
+      bentoLabel: 'CROSS-DISCIPLINARY PATH',
+      bentoValue: 'Technology • Industry • Governance',
       nodes: [
         {
           category: 'VOCATIONAL HIGH SCHOOL',
           title: 'SMK — Software Engineering (RPL)',
           paragraphs: [
             'Completed vocational studies in Software Engineering, focusing on the fundamentals of web and application development. This experience built my early foundation in systems logic and digital craftsmanship.'
+          ]
+        },
+        {
+          category: 'INDUSTRY CLASS • 1 YEAR',
+          title: 'PT Nusantech — Industry Class Program',
+          paragraphs: [
+            'Completed a one-year industry class program at PT Nusantech prior to university. Through this program, I gained hands-on exposure to technology industry standards, software development workflows, and professional team collaboration.'
           ]
         },
         {
