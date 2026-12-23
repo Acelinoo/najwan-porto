@@ -31,11 +31,11 @@ const ABOUT_SLIDES = [
   },
   {
     id: 'vespa',
-    src: '/gallery/vespa-blue-street.jpg',
+    src: '/about-vespa-studio.jpg',
     badge: 'VESPA KLASIK',
-    label: 'Vespa & Classic Scooter',
-    alt: 'Sepeda motor Vespa klasik biru di tepi jalan',
-    objectPosition: 'center 90%'
+    label: 'Vespa & Skuter Klasik',
+    alt: 'Sepeda motor Vespa klasik biru dengan latar studio',
+    objectPosition: 'center center'
   }
 ];
 
