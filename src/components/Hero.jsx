@@ -159,6 +159,7 @@ export default function Hero({ isReady = false }) {
               alt="Najwan duduk di atas Vespa putih mengenakan hoodie merah dan helm"
               className="hero-subject-img"
               loading="eager"
+              decoding="async"
               fetchPriority="high"
               width="2048"
               height="1024"

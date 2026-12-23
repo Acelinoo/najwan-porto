@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { MOTION_EASE, MOTION_DURATION, MOTION_STAGGER, SCROLL_REVEAL_DEFAULTS } from '../lib/motion';
+import ScrollShowcase from './ScrollShowcase/ScrollShowcase';
 import './Sections.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -117,7 +118,7 @@ export default function Sections() {
       );
 
       gsap.fromTo(
-        '#about .about-narrative .narrative-paragraph',
+        '#about .about-narrative .narrative-block',
         { y: 28, opacity: 0 },
         {
           scrollTrigger: {
@@ -126,7 +127,7 @@ export default function Sections() {
           },
           y: 0,
           opacity: 1,
-          stagger: 0.08,
+          stagger: 0.1,
           duration: MOTION_DURATION.base,
           ease: MOTION_EASE.smooth,
           clearProps: 'all'
@@ -369,7 +370,7 @@ export default function Sections() {
             {/* Kolom Kiri: Headline Besar & Frame Visual Najwan */}
             <div className="about-hero-col">
               <h3 className="about-editorial-headline">
-                DI ANTARA VESPA, MUSIK, DAN FOTOGRAFI.
+                Najwan Farisan
               </h3>
 
               {/* Editorial Visual Media Frame */}
@@ -382,6 +383,7 @@ export default function Sections() {
                       alt="Najwan di atas sepeda motor Vespa klasik"
                       className="about-featured-img"
                       loading="lazy"
+                      decoding="async"
                       width="1200"
                       height="600"
                     />
@@ -391,44 +393,32 @@ export default function Sections() {
                     <span className="about-badge-text">ARSIP PERSONAL</span>
                   </div>
                 </div>
-
-                <div className="about-passions-card">
-                  <span className="passions-tag-label">MINAT & KETERTARIKAN</span>
-                  <div className="passions-pill-row">
-                    <span className="passion-pill">Vespa Klasik</span>
-                    <span className="passion-pill">Musik '90-an & Sebelumnya</span>
-                    <span className="passion-pill">Seni Fotografi</span>
-                  </div>
-                </div>
               </div>
             </div>
 
             {/* Kolom Kanan: Narasi Personal Menggunakan Sudut Pandang Orang Pertama */}
             <div className="about-narrative-col">
               <div className="about-narrative">
-                <p className="narrative-paragraph narrative-lead">
-                  Saya menyukai sepeda motor klasik, khususnya Vespa, serta musik dari era 1990-an dan sebelumnya. Ketertarikan terhadap Vespa berawal dari rasa ingin tahu saya terhadap komunitas scooter klasik, yang dikenal memiliki jaringan luas, solidaritas kuat, dan kebiasaan saling membantu.
-                </p>
+                <div className="narrative-block">
+                  <h4 className="narrative-subheading">Vespa &amp; Classic Scooter</h4>
+                  <p className="narrative-paragraph">
+                    Saya menyukai Vespa dan sepeda motor klasik karena nilai kebebasan, solidaritas, dan kebersamaan yang tumbuh dalam komunitasnya. Bagi saya, Vespa bukan sekadar kendaraan, tetapi juga bagian dari gaya hidup dan ekspresi diri.
+                  </p>
+                </div>
 
-                <p className="narrative-paragraph">
-                  Bagi saya, Vespa bukan sekadar kendaraan. Setiap perjalanan memiliki cerita dan arti tersendiri. Ada kebebasan, kebersamaan, dan ruang untuk mengekspresikan diri melalui kendaraan, pakaian, serta gaya hidup yang saya pilih.
-                </p>
+                <div className="narrative-block">
+                  <h4 className="narrative-subheading">Classic Music</h4>
+                  <p className="narrative-paragraph">
+                    Saya menikmati musik era 1990-an dan sebelumnya, terutama dari band seperti The Beatles, Joy Division, New Order, Oasis, Suede, Pulp, dan Blur. Musik klasik menjadi bagian dari keseharian dan selera pribadi saya.
+                  </p>
+                </div>
 
-                <p className="narrative-paragraph">
-                  Musik juga menjadi bagian dari keseharian saya. The Beatles, The Who, Joy Division, New Order, Oasis, Suede, Pulp, dan Blur adalah beberapa band yang sering saya dengarkan. Musik-musik tersebut menemani berbagai aktivitas dan menjadi bagian dari selera pribadi saya.
-                </p>
-
-                <p className="narrative-paragraph">
-                  Di tengah kehidupan yang semakin cepat, saya tetap menikmati Vespa dan musik klasik karena keduanya memberikan ruang untuk menjalani hari dengan lebih tenang dan santai. Saya tidak merasa harus selalu mengikuti perubahan zaman. Ada hal-hal lama yang tetap layak dinikmati dan memiliki arti tersendiri.
-                </p>
-
-                <p className="narrative-paragraph">
-                  Selain Vespa dan musik, saya juga menyukai fotografi. Bagi saya, fotografi merupakan bentuk seni yang memiliki kedekatan dengan seni lukis. Setiap jepretan dapat menyimpan cerita, suasana, dan makna yang berbeda. Saya menikmati proses mengamati, menemukan sudut pandang, dan mengabadikan momen melalui gambar.
-                </p>
-
-                <p className="narrative-paragraph">
-                  Fotografi juga menjadi cara bagi saya untuk mengekspresikan diri sekaligus menikmati waktu luang. Melalui foto, saya ingin menyimpan hal-hal yang menarik perhatian saya dan membagikan cara saya melihat dunia kepada orang lain.
-                </p>
+                <div className="narrative-block">
+                  <h4 className="narrative-subheading">Photography</h4>
+                  <p className="narrative-paragraph">
+                    Saya menyukai fotografi sebagai media seni dan ekspresi diri. Saya menikmati proses mengabadikan momen, menemukan sudut pandang, serta menyimpan cerita dan suasana melalui sebuah gambar.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -520,6 +510,9 @@ export default function Sections() {
         </div>
       </section>
 
+      {/* SHOWCASE SCROLL FOTO (Setelah 02 / Perjalanan) */}
+      <ScrollShowcase />
+
       {/* 03 / SECTION KONTAK (Desain Eksak Sesuai Gambar 1) */}
       <section id="kontak" className="editorial-section section-kontak" aria-label="Kontak dan Kolaborasi">
         <div className="editorial-divider" />
@@ -545,14 +538,6 @@ export default function Sections() {
               <div className="kontak-meta-group elsewhere-spacing">
                 <span className="kontak-mono-tag">(ELSEWHERE)</span>
                 <nav className="kontak-social-stack" aria-label="Media Sosial">
-                  <a
-                    href="https://github.com/Acelinoo"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="kontak-social-item"
-                  >
-                    GitHub
-                  </a>
                   <a
                     href="https://instagram.com/"
                     target="_blank"

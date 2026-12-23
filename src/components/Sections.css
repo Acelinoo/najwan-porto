@@ -172,49 +172,6 @@
   display: inline-block;
 }
 
-/* Minat & Ketertarikan Card (Clean, non-cluttered) */
-.about-passions-card {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-light);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.passions-tag-label {
-  font-family: monospace, var(--font-body);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  font-weight: 700;
-  color: var(--text-subtle);
-  text-transform: uppercase;
-}
-
-.passions-pill-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.passion-pill {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--text-dark);
-  background-color: rgba(12, 12, 12, 0.04);
-  border: 1px solid var(--border-medium);
-  padding: 5px 14px;
-  border-radius: 99px;
-  transition: all 0.25s ease;
-}
-
-.passion-pill:hover {
-  border-color: var(--accent-red);
-  color: var(--accent-red);
-  background-color: rgba(209, 44, 38, 0.05);
-}
-
 /* Narrative Story Column */
 .about-narrative-col {
   display: flex;
@@ -224,13 +181,36 @@
 .about-narrative {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
   max-width: 65ch;
 }
 
+.narrative-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-light);
+  will-change: transform, opacity;
+}
+
+.narrative-block:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.narrative-subheading {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-dark);
+  margin: 0;
+}
+
 .narrative-paragraph {
-  font-size: 1.05rem;
-  line-height: 1.82;
+  font-size: 1.02rem;
+  line-height: 1.78;
   color: var(--text-charcoal);
   font-weight: 400;
   will-change: transform, opacity;
@@ -452,28 +432,6 @@
   text-transform: uppercase;
   line-height: 1.1;
   margin: 0;
-}
-
-/* 03 / SECTION DRIFT WALL */
-.section-driftwall {
-  position: relative;
-  width: 100%;
-  padding-top: 84px;
-  padding-bottom: 50px;
-  background-color: var(--bg-studio);
-  overflow: hidden;
-}
-
-.driftwall-header-wrap {
-  margin-bottom: 28px;
-}
-
-.driftwall-stage {
-  position: relative;
-  width: 100%;
-  height: 580px;
-  overflow: hidden;
-  will-change: transform, opacity;
 }
 
 /* 04 / SECTION KONTAK (Desain Eksak Sesuai Gambar 1) */
@@ -729,13 +687,6 @@
     top: 32px;
     left: 24px;
   }
-  .section-driftwall {
-    padding-top: 60px;
-    padding-bottom: 40px;
-  }
-  .driftwall-stage {
-    height: 480px;
-  }
   .editorial-footer {
     padding: 32px 24px;
   }
@@ -751,9 +702,6 @@
   .karya-header-overlay {
     top: 24px;
     left: 20px;
-  }
-  .driftwall-stage {
-    height: 420px;
   }
   .about-editorial-headline,
   .journey-headline {
