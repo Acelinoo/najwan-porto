@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MOTION_EASE, MOTION_DURATION, MOTION_STAGGER } from '../lib/motion';
+import { useLanguage } from '../lib/i18n';
 import './Header.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,6 +31,7 @@ function InstagramIcon({ size = 18, className = "" }) {
 
 export default function Header({ isReady = false, currentPage = 'home', onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { lang, toggleLang, t } = useLanguage();
   const headerRef = useRef(null);
   const animatedRef = useRef(false);
 
@@ -73,7 +75,7 @@ export default function Header({ isReady = false, currentPage = 'home', onNaviga
         );
 
         tl.fromTo(
-          '.header-icon-btn',
+          ['.header-lang-btn', '.header-icon-btn'],
           { y: -20, opacity: 0 },
           {
             y: 0,
@@ -154,7 +156,7 @@ export default function Header({ isReady = false, currentPage = 'home', onNaviga
           }}
         >
           <span className="nav-link-num">01</span>
-          <span className="nav-link-label">TENTANG</span>
+          <span className="nav-link-label">{t.nav.about}</span>
         </a>
         <a
           href="#journey"
@@ -167,7 +169,7 @@ export default function Header({ isReady = false, currentPage = 'home', onNaviga
           }}
         >
           <span className="nav-link-num">02</span>
-          <span className="nav-link-label">PERJALANAN</span>
+          <span className="nav-link-label">{t.nav.journey}</span>
         </a>
         <a
           href="#kontak"
@@ -180,7 +182,7 @@ export default function Header({ isReady = false, currentPage = 'home', onNaviga
           }}
         >
           <span className="nav-link-num">03</span>
-          <span className="nav-link-label">KONTAK</span>
+          <span className="nav-link-label">{t.nav.contact}</span>
         </a>
         <a
           href="#dokumentasi"
@@ -193,7 +195,7 @@ export default function Header({ isReady = false, currentPage = 'home', onNaviga
           }}
         >
           <span className="nav-link-num">04</span>
-          <span className="nav-link-label">DOKUMENTASI</span>
+          <span className="nav-link-label">{t.nav.gallery}</span>
         </a>
       </nav>
 
@@ -214,8 +216,20 @@ export default function Header({ isReady = false, currentPage = 'home', onNaviga
         </a>
       </div>
 
-      {/* Bagian Kanan: Ikon Instagram & Mobile Menu */}
+      {/* Bagian Kanan: Switch Bahasa (ID/EN), Ikon Instagram & Mobile Menu */}
       <div className="header-actions-right">
+        <button
+          type="button"
+          className="header-lang-btn"
+          onClick={toggleLang}
+          aria-label="Ganti bahasa / Switch language"
+          title="ID / EN"
+        >
+          <span className={lang === 'id' ? 'is-active' : ''}>ID</span>
+          <span className="lang-sep">/</span>
+          <span className={lang === 'en' ? 'is-active' : ''}>EN</span>
+        </button>
+
         <a
           href="https://instagram.com/"
           target="_blank"
@@ -266,7 +280,7 @@ export default function Header({ isReady = false, currentPage = 'home', onNaviga
               }}
             >
               <span className="mobile-link-num">01</span>
-              <span className="mobile-link-text">TENTANG</span>
+              <span className="mobile-link-text">{t.nav.about}</span>
             </a>
             <a
               href="#journey"
@@ -280,7 +294,7 @@ export default function Header({ isReady = false, currentPage = 'home', onNaviga
               }}
             >
               <span className="mobile-link-num">02</span>
-              <span className="mobile-link-text">PERJALANAN</span>
+              <span className="mobile-link-text">{t.nav.journey}</span>
             </a>
             <a
               href="#kontak"
@@ -294,7 +308,7 @@ export default function Header({ isReady = false, currentPage = 'home', onNaviga
               }}
             >
               <span className="mobile-link-num">03</span>
-              <span className="mobile-link-text">KONTAK</span>
+              <span className="mobile-link-text">{t.nav.contact}</span>
             </a>
             <a
               href="#dokumentasi"
@@ -308,7 +322,7 @@ export default function Header({ isReady = false, currentPage = 'home', onNaviga
               }}
             >
               <span className="mobile-link-num">04</span>
-              <span className="mobile-link-text">DOKUMENTASI</span>
+              <span className="mobile-link-text">{t.nav.gallery}</span>
             </a>
           </nav>
 

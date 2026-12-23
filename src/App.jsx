@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initSmoothScroll } from './lib/smoothScroll';
+import { LanguageProvider } from './lib/i18n';
 import Preloader from './components/Preloader/Preloader';
 import ProgressBar from './components/ProgressBar/ProgressBar';
 import CustomCursor from './components/CustomCursor/CustomCursor';
@@ -76,32 +77,34 @@ export default function App() {
   }, []);
 
   return (
-    <div className="editorial-app">
-      {/* 1. Preloader with Tabular Counter & Curtain Reveal */}
-      <Preloader onComplete={handlePreloaderComplete} />
+    <LanguageProvider>
+      <div className="editorial-app">
+        {/* 1. Preloader with Tabular Counter & Curtain Reveal */}
+        <Preloader onComplete={handlePreloaderComplete} />
 
-      {/* 2. Top Scroll Progress Bar */}
-      <ProgressBar />
+        {/* 2. Top Scroll Progress Bar */}
+        <ProgressBar />
 
-      {/* 3. Custom Follower Cursor with Context Badges */}
-      <CustomCursor />
+        {/* 3. Custom Follower Cursor with Context Badges */}
+        <CustomCursor />
 
-      {/* 4. Editorial Navigation Header */}
-      <Header isReady={isReady} currentPage={currentPage} onNavigate={navigateTo} />
+        {/* 4. Editorial Navigation Header */}
+        <Header isReady={isReady} currentPage={currentPage} onNavigate={navigateTo} />
 
-      <main id="main-content">
-        {currentPage === 'gallery' ? (
-          <GalleryPage onBack={() => navigateTo('home')} />
-        ) : (
-          <>
-            {/* 5. Hero Section with Masked Typography, Depth Layering, & Parallax */}
-            <Hero isReady={isReady} />
+        <main id="main-content">
+          {currentPage === 'gallery' ? (
+            <GalleryPage onBack={() => navigateTo('home')} />
+          ) : (
+            <>
+              {/* 5. Hero Section with Masked Typography, Depth Layering, & Parallax */}
+              <Hero isReady={isReady} />
 
-            {/* 6. Editorial Content Sections (Tentang, Perjalanan, Showcase, Kontak) */}
-            <Sections onOpenGallery={() => navigateTo('gallery')} />
-          </>
-        )}
-      </main>
-    </div>
+              {/* 6. Editorial Content Sections (Tentang, Perjalanan, Gear, Showcase, Kontak) */}
+              <Sections onOpenGallery={() => navigateTo('gallery')} />
+            </>
+          )}
+        </main>
+      </div>
+    </LanguageProvider>
   );
 }

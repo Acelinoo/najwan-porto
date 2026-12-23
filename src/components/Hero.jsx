@@ -2,11 +2,13 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MOTION_EASE, MOTION_DURATION, MOTION_STAGGER } from '../lib/motion';
+import { useLanguage } from '../lib/i18n';
 import './Hero.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero({ isReady = false }) {
+  const { t } = useLanguage();
   const heroRef = useRef(null);
   const animatedRef = useRef(false);
 
@@ -168,7 +170,7 @@ export default function Hero({ isReady = false }) {
 
       {/* Indikator Scroll Bawah Kiri */}
       <div className="hero-scroll-indicator" aria-label="Gulir ke bawah">
-        <span className="scroll-indicator-text">SCROLL</span>
+        <span className="scroll-indicator-text">{t.hero.scroll}</span>
         <div className="scroll-indicator-track">
           <div className="scroll-indicator-dot" />
         </div>
@@ -177,8 +179,8 @@ export default function Hero({ isReady = false }) {
       {/* Bagian Bawah Kanan: Label Minimalis */}
       <div className="hero-bottom-right">
         <div className="bottom-label-group">
-          <span className="bottom-label-sub">PORTFOLIO '26</span>
-          <p className="bottom-label-title">FOTOGRAFI</p>
+          <span className="bottom-label-sub">{t.hero.portfolio}</span>
+          <p className="bottom-label-title">{t.hero.role}</p>
         </div>
       </div>
     </section>

@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLanguage } from '../../lib/i18n';
 import './ScrollShowcase.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -59,6 +60,7 @@ const ARCHIVE_PHOTOS = [
 ];
 
 export default function ScrollShowcase({ onOpenGallery }) {
+  const { t } = useLanguage();
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const progressBarRef = useRef(null);
@@ -162,7 +164,7 @@ export default function ScrollShowcase({ onOpenGallery }) {
         {/* Center Editorial Title, Scroll Progress & CTA ke Page 2 */}
         <div className="showcase-center-hud">
           <div className="showcase-progress-wrap">
-            <span className="showcase-progress-label">GULIR UNTUK MENJELAJAHI ARSIP</span>
+            <span className="showcase-progress-label">{t.showcase.progressLabel}</span>
             <div className="showcase-progress-track">
               <div ref={progressBarRef} className="showcase-progress-fill" />
             </div>
@@ -172,10 +174,8 @@ export default function ScrollShowcase({ onOpenGallery }) {
             <span ref={counterRef} className="showcase-counter">
               01 / {String(ARCHIVE_PHOTOS.length).padStart(2, '0')}
             </span>
-            <h2 className="showcase-headline">ARSIP VISUAL.</h2>
-            <p className="showcase-subcopy">
-              Dokumentasi perjalanan, potret jalanan, dan arsip visual yang terekam secara autentik.
-            </p>
+            <h2 className="showcase-headline">{t.showcase.headline}</h2>
+            <p className="showcase-subcopy">{t.showcase.subcopy}</p>
           </div>
 
           <button
@@ -183,7 +183,7 @@ export default function ScrollShowcase({ onOpenGallery }) {
             className="showcase-cta-btn"
             onClick={onOpenGallery}
           >
-            <span>JELAJAHI DOKUMENTASI FOTO</span>
+            <span>{t.showcase.cta}</span>
             <ArrowUpRight size={16} />
           </button>
         </div>

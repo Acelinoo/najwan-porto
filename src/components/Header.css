@@ -131,6 +131,34 @@
   display: none;
 }
 
+.header-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(12, 12, 12, 0.16);
+  font-family: monospace, var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.header-lang-btn:hover {
+  border-color: rgba(12, 12, 12, 0.4);
+  background-color: rgba(12, 12, 12, 0.05);
+}
+
+.header-lang-btn .is-active {
+  color: var(--text-dark);
+}
+
+.header-lang-btn .lang-sep {
+  opacity: 0.35;
+}
+
 /* Mobile Drawer */
 .mobile-nav-drawer {
   position: fixed;

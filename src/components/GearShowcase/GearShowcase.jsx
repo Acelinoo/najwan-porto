@@ -1,11 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLanguage } from '../../lib/i18n';
 import './GearShowcase.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function GearShowcase() {
+  const { t } = useLanguage();
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const progressRef = useRef(null);
@@ -115,8 +117,8 @@ export default function GearShowcase() {
 
       <div ref={stageRef} className="gear-stage">
         <div className="gear-header">
-          <span className="gear-eyebrow">PERANGKAT &amp; OPTIK</span>
-          <h2 className="gear-title">ALAT DOKUMENTASI.</h2>
+          <span className="gear-eyebrow">{t.gear.eyebrow}</span>
+          <h2 className="gear-title">{t.gear.title}</h2>
           <div className="gear-progress-track">
             <div ref={progressRef} className="gear-progress-fill" />
           </div>
@@ -135,9 +137,9 @@ export default function GearShowcase() {
               />
             </div>
             <figcaption className="gear-card-info">
-              <span className="gear-card-tag">KAMERA UTAMA</span>
-              <h3 className="gear-card-name">Canon PowerShot G9 X</h3>
-              <p className="gear-card-spec">1.0&quot; CMOS • 28–84mm f/2.0–4.9</p>
+              <span className="gear-card-tag">{t.gear.canonTag}</span>
+              <h3 className="gear-card-name">{t.gear.canonName}</h3>
+              <p className="gear-card-spec">{t.gear.canonSpec}</p>
             </figcaption>
           </figure>
 
@@ -153,9 +155,9 @@ export default function GearShowcase() {
               />
             </div>
             <figcaption className="gear-card-info">
-              <span className="gear-card-tag">PERANGKAT MOBILITAS</span>
-              <h3 className="gear-card-name">iPhone 15 — Hitam</h3>
-              <p className="gear-card-spec">48MP Main • 26mm f/1.6</p>
+              <span className="gear-card-tag">{t.gear.iphoneTag}</span>
+              <h3 className="gear-card-name">{t.gear.iphoneName}</h3>
+              <p className="gear-card-spec">{t.gear.iphoneSpec}</p>
             </figcaption>
           </figure>
         </div>

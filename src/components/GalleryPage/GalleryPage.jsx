@@ -1,5 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowLeft, Lock, Unlock, Upload, Trash2, X, ChevronLeft, ChevronRight, ImagePlus, Plus } from 'lucide-react';
+import gsap from 'gsap';
+import { MOTION_EASE, MOTION_DURATION } from '../../lib/motion';
+import { useLanguage } from '../../lib/i18n';
 import './GalleryPage.css';
 
 const MAX_PHOTOS = 24;
@@ -180,6 +183,8 @@ function compressImageToWebP(file) {
 }
 
 export default function GalleryPage({ onBack }) {
+  const { t } = useLanguage();
+  const pageRef = useRef(null);
   const [photos, setPhotos] = useState(DEFAULT_GALLERY_PHOTOS);
   const [categories, setCategories] = useState(loadStoredCategories);
   const [activeCategory, setActiveCategory] = useState('Semua');
@@ -214,7 +219,45 @@ export default function GalleryPage({ onBack }) {
       .catch(() => {
         // Fallback ke foto default jika IndexedDB tidak tersedia
       });
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ['.gallery-topbar', '.gallery-header', '.gallery-toolbar'],
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.08,
+          duration: MOTION_DURATION.base,
+          ease: MOTION_EASE.editorial,
+          clearProps: 'transform,opacity'
+        }
+      );
+    }, pageRef);
+
+    return () => ctx.revert();
   }, []);
+
+  useEffect(() => {
+    if (!pageRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.gallery-card',
+        { y: 24, opacity: 0, scale: 0.98 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          stagger: 0.055,
+          duration: 0.65,
+          ease: MOTION_EASE.editorial,
+          clearProps: 'transform,opacity,scale'
+        }
+      );
+    }, pageRef);
+
+    return () => ctx.revert();
+  }, [activeCategory, photos.length]);
 
   const filteredPhotos =
     activeCategory === 'Semua'
@@ -241,7 +284,7 @@ export default function GalleryPage({ onBack }) {
       setPinInput('');
       setPinError('');
     } else {
-      setPinError('PIN tidak sesuai. Silakan coba kembali.');
+      setPinError(t.gallery.pinError);
     }
   };
 
@@ -359,18 +402,18 @@ export default function GalleryPage({ onBack }) {
     setLightboxIndex((i) => (i < filteredPhotos.length - 1 ? i + 1 : 0));
 
   return (
-    <div className="gallery-page">
+    <div ref={pageRef} className="gallery-page">
       <div className="gallery-page-container">
         {/* Top Navigation Bar */}
         <div className="gallery-topbar">
           <button type="button" className="gallery-back-btn" onClick={onBack}>
             <ArrowLeft size={16} />
-            <span>KEMBALI KE BERANDA</span>
+            <span>{t.gallery.back}</span>
           </button>
 
           <div className="gallery-topbar-actions">
             <span className="gallery-quota-badge">
-              {photos.length} / {MAX_PHOTOS} FRAME
+              {photos.length} / {MAX_PHOTOS} {t.gallery.frameLabel}
             </span>
 
             <button
@@ -379,20 +422,20 @@ export default function GalleryPage({ onBack }) {
               onClick={handleToggleCreator}
             >
               {isCreatorMode ? <Unlock size={14} /> : <Lock size={14} />}
-              <span>{isCreatorMode ? 'MODE KELOLA AKTIF' : 'KELOLA GALERI'}</span>
+              <span>{isCreatorMode ? t.gallery.manageOn : t.gallery.manageOff}</span>
             </button>
           </div>
         </div>
 
         {/* Page Header */}
         <header className="gallery-header">
-          <span className="section-number">ARSIP VISUAL / DOKUMENTASI</span>
-          <h1 className="gallery-title">DOKUMENTASI FOTO</h1>
+          <span className="section-number">{t.gallery.eyebrow}</span>
+          <h1 className="gallery-title">{t.gallery.title}</h1>
           <p className="gallery-subtitle">
-            Koleksi arsip fotografi, dokumentasi perjalanan, dan eksplorasi visual oleh Najwan Farisan.
+            {t.gallery.subtitle}
             {isCreatorMode && (
               <span className="gallery-creator-note">
-                {' '}• Mode Kelola aktif (sisa kuota: {remainingSlots} foto, optimasi otomatis WebP maks. {MAX_DIMENSION}px).
+                {' '}• {t.gallery.creatorNote} ({t.gallery.remainingLabel}: {remainingSlots}).
               </span>
             )}
           </p>
@@ -408,7 +451,7 @@ export default function GalleryPage({ onBack }) {
               className={`gallery-filter-pill ${activeCategory === 'Semua' ? 'is-active' : ''}`}
               onClick={() => setActiveCategory('Semua')}
             >
-              Semua
+              {t.gallery.allCategory}
             </button>
 
             {categories.map((cat) => (
@@ -443,13 +486,13 @@ export default function GalleryPage({ onBack }) {
                     type="text"
                     value={newCategoryName}
                     onChange={(e) => setNewCategoryName(e.target.value)}
-                    placeholder="Nama kategori..."
+                    placeholder={t.gallery.categoryPlaceholder}
                     className="gallery-cat-input"
                     maxLength={24}
                     autoFocus
                   />
                   <button type="submit" className="gallery-cat-save-btn">
-                    Tambah
+                    {t.gallery.saveCategory}
                   </button>
                   <button
                     type="button"
@@ -470,7 +513,7 @@ export default function GalleryPage({ onBack }) {
                   onClick={() => setShowAddCategory(true)}
                 >
                   <Plus size={13} />
-                  <span>Kategori</span>
+                  <span>{t.gallery.addCategory}</span>
                 </button>
               )
             )}
@@ -485,7 +528,7 @@ export default function GalleryPage({ onBack }) {
             >
               <Upload size={15} />
               <span>
-                {remainingSlots === 0 ? 'KUOTA PENUH' : 'UPLOAD FOTO BARU'}
+                {remainingSlots === 0 ? t.gallery.quotaFull : t.gallery.uploadBtn}
               </span>
             </button>
           )}
@@ -494,7 +537,7 @@ export default function GalleryPage({ onBack }) {
         {/* Gallery Grid */}
         {filteredPhotos.length === 0 ? (
           <div className="gallery-empty">
-            <p>Belum ada foto pada kategori ini.</p>
+            <p>{t.gallery.empty}</p>
           </div>
         ) : (
           <div className="gallery-grid">
@@ -515,7 +558,7 @@ export default function GalleryPage({ onBack }) {
                     className="gallery-card-img"
                   />
                   <div className="gallery-card-overlay">
-                    <span className="gallery-card-zoom">LIHAT FOTO</span>
+                    <span className="gallery-card-zoom">{t.gallery.viewPhoto}</span>
                   </div>
                 </div>
 
@@ -550,26 +593,24 @@ export default function GalleryPage({ onBack }) {
         <div className="gallery-modal-backdrop" onClick={() => setShowPinModal(false)}>
           <div className="gallery-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="gallery-modal-header">
-              <h3>Masuk Mode Kelola</h3>
+              <h3>{t.gallery.pinTitle}</h3>
               <button type="button" onClick={() => setShowPinModal(false)} aria-label="Tutup">
                 <X size={18} />
               </button>
             </div>
-            <p className="gallery-modal-desc">
-              Masukkan PIN untuk mengunggah atau menghapus foto di galeri (PIN default: <strong>2026</strong>).
-            </p>
+            <p className="gallery-modal-desc">{t.gallery.pinDesc}</p>
             <form onSubmit={handlePinSubmit} className="gallery-modal-form">
               <input
                 type="password"
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
-                placeholder="Masukkan PIN..."
+                placeholder={t.gallery.pinPlaceholder}
                 className="gallery-input"
                 autoFocus
               />
               {pinError && <span className="gallery-error">{pinError}</span>}
               <button type="submit" className="gallery-submit-btn">
-                BUKA AKSES
+                {t.gallery.pinSubmit}
               </button>
             </form>
           </div>
@@ -581,7 +622,7 @@ export default function GalleryPage({ onBack }) {
         <div className="gallery-modal-backdrop" onClick={() => setShowUploadModal(false)}>
           <div className="gallery-modal-card gallery-upload-modal" onClick={(e) => e.stopPropagation()}>
             <div className="gallery-modal-header">
-              <h3>Upload Foto Baru</h3>
+              <h3>{t.gallery.uploadTitle}</h3>
               <button type="button" onClick={() => setShowUploadModal(false)} aria-label="Tutup">
                 <X size={18} />
               </button>
@@ -607,20 +648,20 @@ export default function GalleryPage({ onBack }) {
                 ) : (
                   <div className="gallery-dropzone-placeholder">
                     <ImagePlus size={28} />
-                    <span>Pilih berkas foto (maksimal {MAX_RAW_SIZE_MB} MB)</span>
-                    <small>Foto akan dioptimalkan otomatis ke format WebP untuk menjaga performa situs.</small>
+                    <span>{t.gallery.dropzoneTitle}</span>
+                    <small>{t.gallery.dropzoneHint}</small>
                   </div>
                 )}
               </div>
 
               <div className="gallery-form-row">
                 <label className="gallery-label">
-                  JUDUL FOTO
+                  {t.gallery.fieldTitle}
                   <input
                     type="text"
                     value={uploadTitle}
                     onChange={(e) => setUploadTitle(e.target.value)}
-                    placeholder="Contoh: Sore di Jalan Braga"
+                    placeholder={t.gallery.fieldTitlePlaceholder}
                     className="gallery-input"
                     required
                   />
@@ -629,7 +670,7 @@ export default function GalleryPage({ onBack }) {
 
               <div className="gallery-form-two-col">
                 <label className="gallery-label">
-                  KATEGORI
+                  {t.gallery.fieldCategory}
                   <select
                     value={uploadCategory}
                     onChange={(e) => setUploadCategory(e.target.value)}
@@ -642,7 +683,7 @@ export default function GalleryPage({ onBack }) {
                 </label>
 
                 <label className="gallery-label">
-                  INFO KAMERA / TAG
+                  {t.gallery.fieldMeta}
                   <input
                     type="text"
                     value={uploadMeta}
@@ -656,7 +697,7 @@ export default function GalleryPage({ onBack }) {
               {uploadError && <span className="gallery-error">{uploadError}</span>}
 
               <button type="submit" className="gallery-submit-btn" disabled={isUploading}>
-                {isUploading ? 'MEMPROSES & MENYIMPAN...' : 'UNGGAH FOTO'}
+                {isUploading ? t.gallery.uploading : t.gallery.publish}
               </button>
             </form>
           </div>
