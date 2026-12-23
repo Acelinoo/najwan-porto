@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { MOTION_EASE, MOTION_DURATION, MOTION_STAGGER, SCROLL_REVEAL_DEFAULTS } from '../lib/motion';
+import GearShowcase from './GearShowcase/GearShowcase';
 import ScrollShowcase from './ScrollShowcase/ScrollShowcase';
 import './Sections.css';
 
@@ -493,6 +494,15 @@ export default function Sections({ onOpenGallery }) {
                   <p className="narrative-paragraph">
                     Saya menggemari musik era 1990-an dan dekade sebelumnya, khususnya karya dari The Beatles, Joy Division, New Order, Oasis, Suede, Pulp, dan Blur. Referensi musik tersebut menjadi bagian penting dalam keseharian serta selera artistik saya.
                   </p>
+                  <a
+                    href="https://open.spotify.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="narrative-inline-link"
+                  >
+                    <span>Dengarkan Playlist Spotify</span>
+                    <ArrowUpRight size={14} />
+                  </a>
                 </div>
 
                 <div className="narrative-block">
@@ -591,6 +601,9 @@ export default function Sections({ onOpenGallery }) {
           </div>
         </div>
       </section>
+
+      {/* PERANGKAT FOTOGRAFI (Sebelum Arsip Visual) */}
+      <GearShowcase />
 
       {/* SHOWCASE SCROLL FOTO (Setelah 02 / Perjalanan) */}
       <ScrollShowcase onOpenGallery={onOpenGallery} />
