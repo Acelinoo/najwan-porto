@@ -35,7 +35,7 @@ const ABOUT_SLIDES = [
     badge: 'VESPA KLASIK',
     label: 'Vespa & Classic Scooter',
     alt: 'Sepeda motor Vespa klasik biru di tepi jalan',
-    objectPosition: 'center 76%'
+    objectPosition: 'center 90%'
   }
 ];
 
