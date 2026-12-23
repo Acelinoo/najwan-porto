@@ -11,6 +11,38 @@ const STORE_NAME = 'photos';
 
 const DEFAULT_GALLERY_PHOTOS = [
   {
+    id: 'default-blue-1',
+    src: '/gallery/vespa-blue-cornering.jpg',
+    title: 'Misty Curve',
+    category: 'Vespa',
+    meta: 'VESPA SUPER / MOUNTAIN',
+    isDefault: true
+  },
+  {
+    id: 'default-blue-2',
+    src: '/gallery/vespa-blue-freedom.jpg',
+    title: 'Open Road',
+    category: 'Portrait',
+    meta: 'VESPA SUPER / MIST',
+    isDefault: true
+  },
+  {
+    id: 'default-blue-3',
+    src: '/gallery/vespa-blue-rear.jpg',
+    title: 'D 2313 AG',
+    category: 'Vespa',
+    meta: 'DETAIL / CLASSIC BLUE',
+    isDefault: true
+  },
+  {
+    id: 'default-blue-4',
+    src: '/gallery/vespa-blue-street.jpg',
+    title: 'Quiet Suburb',
+    category: 'Street',
+    meta: 'VESPA SUPER / STREET',
+    isDefault: true
+  },
+  {
     id: 'default-1',
     src: '/gallery/vespa-urban-duo.png',
     title: 'Urban Ride',
