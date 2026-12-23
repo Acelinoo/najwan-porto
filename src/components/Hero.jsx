@@ -39,19 +39,18 @@ export default function Hero({ isReady = false }) {
             0.05
           );
 
-          // Lapisan 2: Foto Subjek Cutout di depan (scale 1.08 -> 1, fade in, depth delay)
+          // Lapisan 2: Foto Subjek Cutout di depan (tetap opacity 100%, hanya gerak & scale halus)
           tl.fromTo(
             '.hero-subject-img',
-            { y: 45, scale: 1.08, opacity: 0 },
+            { y: 28, scale: 1.05 },
             {
               y: 0,
               scale: 1,
-              opacity: 1,
-              duration: 1.35,
+              duration: 1.2,
               ease: MOTION_EASE.editorial,
-              clearProps: 'transform,opacity,scale'
+              clearProps: 'transform,scale'
             },
-            0.32
+            0.25
           );
 
           // Lapisan 3: Elemen pendukung (Label Bawah & Indikator Scroll)

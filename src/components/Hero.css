@@ -90,8 +90,9 @@
   max-width: 90vw;
   width: auto;
   object-fit: contain;
+  opacity: 1;
   transform: translateY(14px);
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 /* Indikator Scroll Bawah Kiri */

@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 
 
-export default function Sections() {
+export default function Sections({ onOpenGallery }) {
   const wrapperRef = useRef(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -511,7 +511,7 @@ export default function Sections() {
       </section>
 
       {/* SHOWCASE SCROLL FOTO (Setelah 02 / Perjalanan) */}
-      <ScrollShowcase />
+      <ScrollShowcase onOpenGallery={onOpenGallery} />
 
       {/* 03 / SECTION KONTAK (Desain Eksak Sesuai Gambar 1) */}
       <section id="kontak" className="editorial-section section-kontak" aria-label="Kontak dan Kolaborasi">

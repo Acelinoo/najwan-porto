@@ -28,7 +28,7 @@ function InstagramIcon({ size = 18, className = "" }) {
   );
 }
 
-export default function Header({ isReady = false }) {
+export default function Header({ isReady = false, currentPage = 'home', onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef(null);
   const animatedRef = useRef(false);
@@ -141,25 +141,75 @@ export default function Header({ isReady = false }) {
 
   return (
     <header ref={headerRef} className="editorial-header">
-      {/* Bagian Kiri: Navigasi Desktop (01 TENTANG, 02 PERJALANAN, 03 KONTAK) */}
+      {/* Bagian Kiri: Navigasi Desktop (01 TENTANG, 02 PERJALANAN, 03 KONTAK, 04 DOKUMENTASI) */}
       <nav className="header-nav-left" aria-label="Navigasi Utama">
-        <a href="#about" className="nav-link">
+        <a
+          href="#about"
+          className="nav-link"
+          onClick={(e) => {
+            if (currentPage !== 'home' && onNavigate) {
+              e.preventDefault();
+              onNavigate('home', '#about');
+            }
+          }}
+        >
           <span className="nav-link-num">01</span>
           <span className="nav-link-label">TENTANG</span>
         </a>
-        <a href="#journey" className="nav-link">
+        <a
+          href="#journey"
+          className="nav-link"
+          onClick={(e) => {
+            if (currentPage !== 'home' && onNavigate) {
+              e.preventDefault();
+              onNavigate('home', '#journey');
+            }
+          }}
+        >
           <span className="nav-link-num">02</span>
           <span className="nav-link-label">PERJALANAN</span>
         </a>
-        <a href="#kontak" className="nav-link">
+        <a
+          href="#kontak"
+          className="nav-link"
+          onClick={(e) => {
+            if (currentPage !== 'home' && onNavigate) {
+              e.preventDefault();
+              onNavigate('home', '#kontak');
+            }
+          }}
+        >
           <span className="nav-link-num">03</span>
           <span className="nav-link-label">KONTAK</span>
+        </a>
+        <a
+          href="#dokumentasi"
+          className="nav-link"
+          onClick={(e) => {
+            if (onNavigate) {
+              e.preventDefault();
+              onNavigate('gallery');
+            }
+          }}
+        >
+          <span className="nav-link-num">04</span>
+          <span className="nav-link-label">DOKUMENTASI</span>
         </a>
       </nav>
 
       {/* Bagian Tengah: Teks Brand Photographer */}
       <div className="header-brand-center">
-        <a href="#" className="brand-title" aria-label="Najwan Photographer - Beranda">
+        <a
+          href="#"
+          className="brand-title"
+          aria-label="Najwan Photographer - Beranda"
+          onClick={(e) => {
+            if (currentPage !== 'home' && onNavigate) {
+              e.preventDefault();
+              onNavigate('home');
+            }
+          }}
+        >
           Photographer
         </a>
       </div>
@@ -204,17 +254,61 @@ export default function Header({ isReady = false }) {
           </div>
 
           <nav className="mobile-links">
-            <a href="#about" className="mobile-link" onClick={closeMobileMenu}>
+            <a
+              href="#about"
+              className="mobile-link"
+              onClick={(e) => {
+                closeMobileMenu();
+                if (currentPage !== 'home' && onNavigate) {
+                  e.preventDefault();
+                  onNavigate('home', '#about');
+                }
+              }}
+            >
               <span className="mobile-link-num">01</span>
               <span className="mobile-link-text">TENTANG</span>
             </a>
-            <a href="#journey" className="mobile-link" onClick={closeMobileMenu}>
+            <a
+              href="#journey"
+              className="mobile-link"
+              onClick={(e) => {
+                closeMobileMenu();
+                if (currentPage !== 'home' && onNavigate) {
+                  e.preventDefault();
+                  onNavigate('home', '#journey');
+                }
+              }}
+            >
               <span className="mobile-link-num">02</span>
               <span className="mobile-link-text">PERJALANAN</span>
             </a>
-            <a href="#kontak" className="mobile-link" onClick={closeMobileMenu}>
+            <a
+              href="#kontak"
+              className="mobile-link"
+              onClick={(e) => {
+                closeMobileMenu();
+                if (currentPage !== 'home' && onNavigate) {
+                  e.preventDefault();
+                  onNavigate('home', '#kontak');
+                }
+              }}
+            >
               <span className="mobile-link-num">03</span>
               <span className="mobile-link-text">KONTAK</span>
+            </a>
+            <a
+              href="#dokumentasi"
+              className="mobile-link"
+              onClick={(e) => {
+                closeMobileMenu();
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('gallery');
+                }
+              }}
+            >
+              <span className="mobile-link-num">04</span>
+              <span className="mobile-link-text">DOKUMENTASI</span>
             </a>
           </nav>
 

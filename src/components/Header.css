@@ -227,7 +227,21 @@
 }
 
 /* Responsiveness */
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
+  .editorial-header {
+    padding: 20px 28px;
+  }
+
+  .header-nav-left {
+    gap: 16px;
+  }
+
+  .nav-link {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 960px) {
   .editorial-header {
     padding: 20px 24px;
   }
