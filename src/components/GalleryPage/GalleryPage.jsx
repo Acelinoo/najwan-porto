@@ -241,7 +241,7 @@ export default function GalleryPage({ onBack }) {
       setPinInput('');
       setPinError('');
     } else {
-      setPinError('PIN salah. Coba lagi.');
+      setPinError('PIN tidak sesuai. Silakan coba kembali.');
     }
   };
 
@@ -389,10 +389,10 @@ export default function GalleryPage({ onBack }) {
           <span className="section-number">ARSIP VISUAL / DOKUMENTASI</span>
           <h1 className="gallery-title">DOKUMENTASI FOTO</h1>
           <p className="gallery-subtitle">
-            Kumpulan momen, perjalanan, dan eksplorasi visual oleh Najwan Farisan.
+            Koleksi arsip fotografi, dokumentasi perjalanan, dan eksplorasi visual oleh Najwan Farisan.
             {isCreatorMode && (
               <span className="gallery-creator-note">
-                {' '}• Mode Kelola aktif (sisa slot: {remainingSlots}, auto-kompres WebP maks {MAX_DIMENSION}px).
+                {' '}• Mode Kelola aktif (sisa kuota: {remainingSlots} foto, optimasi otomatis WebP maks. {MAX_DIMENSION}px).
               </span>
             )}
           </p>
@@ -607,8 +607,8 @@ export default function GalleryPage({ onBack }) {
                 ) : (
                   <div className="gallery-dropzone-placeholder">
                     <ImagePlus size={28} />
-                    <span>Klik untuk pilih foto (Maks {MAX_RAW_SIZE_MB} MB)</span>
-                    <small>Otomatis dikompres ke WebP agar web tetap ringan</small>
+                    <span>Pilih berkas foto (maksimal {MAX_RAW_SIZE_MB} MB)</span>
+                    <small>Foto akan dioptimalkan otomatis ke format WebP untuk menjaga performa situs.</small>
                   </div>
                 )}
               </div>
@@ -656,7 +656,7 @@ export default function GalleryPage({ onBack }) {
               {uploadError && <span className="gallery-error">{uploadError}</span>}
 
               <button type="submit" className="gallery-submit-btn" disabled={isUploading}>
-                {isUploading ? 'MENGOMPRES & MENYIMPAN...' : 'PUBLIKASIKAN FOTO'}
+                {isUploading ? 'MEMPROSES & MENYIMPAN...' : 'UNGGAH FOTO'}
               </button>
             </form>
           </div>

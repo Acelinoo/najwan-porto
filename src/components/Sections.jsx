@@ -392,10 +392,10 @@ export default function Sections({ onOpenGallery }) {
         <div className="section-container">
           {/* Header Utama Section */}
           <div className="section-header">
-            <span className="section-number">01 / TENTANG SAYA</span>
+            <span className="section-number">01 / TENTANG</span>
             <h2 className="section-title">
               <span className="editorial-mask">
-                <span className="editorial-mask-inner">TENTANG SAYA</span>
+                <span className="editorial-mask-inner">TENTANG</span>
               </span>
             </h2>
           </div>
@@ -478,27 +478,27 @@ export default function Sections({ onOpenGallery }) {
               </div>
             </div>
 
-            {/* Kolom Kanan: Narasi Personal Menggunakan Sudut Pandang Orang Pertama */}
+            {/* Kolom Kanan: Narasi Personal Profesional */}
             <div className="about-narrative-col">
               <div className="about-narrative">
                 <div className="narrative-block">
-                  <h4 className="narrative-subheading">Vespa &amp; Classic Scooter</h4>
+                  <h4 className="narrative-subheading">Vespa &amp; Skuter Klasik</h4>
                   <p className="narrative-paragraph">
-                    Saya menyukai Vespa dan sepeda motor klasik karena nilai kebebasan, solidaritas, dan kebersamaan yang tumbuh dalam komunitasnya. Bagi saya, Vespa bukan sekadar kendaraan, tetapi juga bagian dari gaya hidup dan ekspresi diri.
+                    Saya memiliki ketertarikan pada Vespa dan sepeda motor klasik karena nilai kebebasan, solidaritas, serta kebersamaan yang terjalin dalam komunitasnya. Bagi saya, Vespa bukan sekadar alat transportasi, melainkan bagian dari identitas dan ekspresi diri.
                   </p>
                 </div>
 
                 <div className="narrative-block">
-                  <h4 className="narrative-subheading">Classic Music</h4>
+                  <h4 className="narrative-subheading">Musik Klasik &amp; Era 1990-an</h4>
                   <p className="narrative-paragraph">
-                    Saya menikmati musik era 1990-an dan sebelumnya, terutama dari band seperti The Beatles, Joy Division, New Order, Oasis, Suede, Pulp, dan Blur. Musik klasik menjadi bagian dari keseharian dan selera pribadi saya.
+                    Saya menggemari musik era 1990-an dan dekade sebelumnya, khususnya karya dari The Beatles, Joy Division, New Order, Oasis, Suede, Pulp, dan Blur. Referensi musik tersebut menjadi bagian penting dalam keseharian serta selera artistik saya.
                   </p>
                 </div>
 
                 <div className="narrative-block">
-                  <h4 className="narrative-subheading">Photography</h4>
+                  <h4 className="narrative-subheading">Fotografi</h4>
                   <p className="narrative-paragraph">
-                    Saya menyukai fotografi sebagai media seni dan ekspresi diri. Saya menikmati proses mengabadikan momen, menemukan sudut pandang, serta menyimpan cerita dan suasana melalui sebuah gambar.
+                    Saya memandang fotografi sebagai medium seni dan ekspresi visual. Saya menikmati proses mengabadikan momen, mengeksplorasi sudut pandang, serta merangkum cerita dan atmosfer melalui setiap bingkai gambar.
                   </p>
                 </div>
               </div>
@@ -524,23 +524,23 @@ export default function Sections({ onOpenGallery }) {
           </div>
 
           <div className="journey-editorial-grid">
-            {/* Kolom Kiri: Headline & Deskripsi Pembuka (Sudut Pandang Orang Pertama) */}
+            {/* Kolom Kiri: Headline & Deskripsi Pembuka */}
             <div className="journey-intro-col">
               <h3 className="journey-headline">
-                SETIAP ORANG MEMILIKI JALANNYA SENDIRI.
+                SETIAP PERJALANAN MEMILIKI ARAH DAN MAKNA.
               </h3>
 
               <div className="journey-intro-text">
                 <p className="narrative-paragraph narrative-lead">
-                  Perjalanan saya tidak selalu berjalan dalam satu arah. Saya memulai pendidikan di bidang teknologi, kemudian melanjutkan studi di bidang yang berbeda. Dari proses tersebut, saya belajar bahwa perkembangan diri tidak harus selalu mengikuti satu jalur yang sama.
+                  Perjalanan akademik saya tidak selalu berada pada satu jalur yang linear. Saya mengawali pendidikan di bidang teknologi, lalu melanjutkan studi ke disiplin ilmu yang berbeda. Dari proses tersebut, saya memahami bahwa pengembangan diri dapat ditempuh melalui berbagai perspektif.
                 </p>
 
                 <p className="narrative-paragraph">
-                  Saya percaya bahwa belajar merupakan proses yang tidak pernah selesai. Semakin banyak hal yang dipelajari, semakin besar kesempatan untuk berkembang dan memberikan manfaat bagi diri sendiri maupun orang lain.
+                  Saya meyakini bahwa proses belajar merupakan komitmen jangka panjang. Semakin luas wawasan yang dipelajari, semakin besar pula kapasitas seseorang untuk berkembang dan memberikan kontribusi positif bagi lingkungan sekitar.
                 </p>
 
                 <p className="narrative-paragraph">
-                  Bagi saya, setiap orang memiliki titik awal, kesempatan, dan perjalanan yang berbeda. Tidak semua orang harus berjalan dengan kecepatan atau arah yang sama. Hal terpenting adalah tetap mau belajar, menjalani proses, dan berusaha menjadi pribadi yang bermanfaat.
+                  Setiap individu memiliki titik awal, peluang, dan ritme perkembangan yang berbeda. Hal terpenting adalah menjaga konsistensi dalam belajar, menghargai setiap proses, serta terus berupaya menjadi pribadi yang bermanfaat.
                 </p>
               </div>
             </div>
@@ -564,7 +564,7 @@ export default function Sections({ onOpenGallery }) {
                       <span className="node-category">PENDIDIKAN MENENGAH KEJURUAN</span>
                       <h4 className="node-title">SMK — Rekayasa Perangkat Lunak (RPL)</h4>
                       <p className="node-description">
-                        Saya menempuh pendidikan di bidang Rekayasa Perangkat Lunak dengan mempelajari dasar-dasar pengembangan website dan aplikasi. Dari pengalaman tersebut, saya mulai mengenal dunia teknologi dan memahami bagaimana sebuah aplikasi dibangun.
+                        Menempuh pendidikan kejuruan di bidang Rekayasa Perangkat Lunak dengan mempelajari dasar-dasar pengembangan situs web dan aplikasi. Pengalaman ini membentuk pemahaman awal saya mengenai logika sistem serta rekayasa digital.
                       </p>
                     </div>
                   </div>
@@ -578,10 +578,10 @@ export default function Sections({ onOpenGallery }) {
                       <span className="node-category">PENDIDIKAN TINGGI (S1)</span>
                       <h4 className="node-title">S1 — Ilmu Pemerintahan</h4>
                       <p className="node-description">
-                        Saat ini, saya menempuh pendidikan S1 di bidang Ilmu Pemerintahan, bidang yang berbeda dari latar belakang pendidikan sebelumnya. Perubahan ini menjadi bagian dari perjalanan saya dalam mempelajari hal baru dan menjalani kesempatan yang ada.
+                        Saat ini sedang menempuh pendidikan strata satu (S1) pada program studi Ilmu Pemerintahan. Perpindahan disiplin ilmu ini menjadi bagian dari upaya memperluas perspektif sosial, tata kelola, dan kepemimpinan.
                       </p>
                       <p className="node-description node-sub-description">
-                        Saya percaya bahwa latar belakang pendidikan bukan satu-satunya hal yang menentukan arah hidup seseorang. Selama masih memiliki kemauan untuk belajar, selalu ada kesempatan untuk memperluas wawasan dan mengembangkan diri.
+                        Latar belakang pendidikan bukanlah batasan mutlak dalam menentukan arah masa depan. Dengan kemauan belajar yang konsisten, setiap kesempatan dapat menjadi ruang untuk bertumbuh dan berkarya secara profesional.
                       </p>
                     </div>
                   </div>
@@ -608,17 +608,17 @@ export default function Sections({ onOpenGallery }) {
                   type="button"
                   className="kontak-email-btn"
                   onClick={handleCopyEmail}
-                  title="Klik untuk menyalin email"
+                  title="Klik untuk menyalin alamat email"
                 >
                   <span className="kontak-email-val">najwanfarisan@gmail.com</span>
                 </button>
                 <span className="kontak-copy-hint" onClick={handleCopyEmail}>
-                  {copiedEmail ? 'Copied to clipboard.' : 'Click to copy.'}
+                  {copiedEmail ? 'Alamat email berhasil disalin.' : 'Klik untuk menyalin.'}
                 </span>
               </div>
 
               <div className="kontak-meta-group elsewhere-spacing">
-                <span className="kontak-mono-tag">(ELSEWHERE)</span>
+                <span className="kontak-mono-tag">(TAUTAN LAINNYA)</span>
                 <nav className="kontak-social-stack" aria-label="Media Sosial">
                   <a
                     href="https://instagram.com/"
@@ -652,7 +652,7 @@ export default function Sections({ onOpenGallery }) {
             <div className="kontak-form-col">
               <form className="editorial-minimal-form" onSubmit={handleContactSubmit}>
                 <div className="minimal-form-group">
-                  <label htmlFor="user-name" className="minimal-form-label">YOUR NAME</label>
+                  <label htmlFor="user-name" className="minimal-form-label">NAMA LENGKAP</label>
                   <input
                     type="text"
                     id="user-name"
@@ -663,7 +663,7 @@ export default function Sections({ onOpenGallery }) {
                 </div>
 
                 <div className="minimal-form-group">
-                  <label htmlFor="user-email" className="minimal-form-label">EMAIL ADDRESS</label>
+                  <label htmlFor="user-email" className="minimal-form-label">ALAMAT EMAIL</label>
                   <input
                     type="email"
                     id="user-email"
@@ -674,7 +674,7 @@ export default function Sections({ onOpenGallery }) {
                 </div>
 
                 <div className="minimal-form-group">
-                  <label htmlFor="user-project" className="minimal-form-label">TELL ME ABOUT THE PROJECT</label>
+                  <label htmlFor="user-project" className="minimal-form-label">PESAN / DESKRIPSI PROYEK</label>
                   <textarea
                     id="user-project"
                     name="project"
@@ -686,12 +686,12 @@ export default function Sections({ onOpenGallery }) {
 
                 <div className="minimal-form-actions">
                   <button type="submit" className="minimal-submit-btn">
-                    <span>{formSubmitted ? 'MESSAGE SENT ✓' : 'SEND INQUIRY'}</span>
+                    <span>{formSubmitted ? 'PESAN TERKIRIM ✓' : 'KIRIM PESAN'}</span>
                     <ArrowUpRight size={16} />
                   </button>
                   {formSubmitted && (
                     <span className="minimal-submitted-note">
-                      Thank you! Your message has been sent.
+                      Terima kasih. Pesan Anda telah berhasil dikirim.
                     </span>
                   )}
                 </div>

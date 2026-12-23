@@ -162,7 +162,7 @@ export default function ScrollShowcase({ onOpenGallery }) {
         {/* Center Editorial Title, Scroll Progress & CTA ke Page 2 */}
         <div className="showcase-center-hud">
           <div className="showcase-progress-wrap">
-            <span className="showcase-progress-label">SCROLL UNTUK MELIHAT ARSIP</span>
+            <span className="showcase-progress-label">GULIR UNTUK MENJELAJAHI ARSIP</span>
             <div className="showcase-progress-track">
               <div ref={progressBarRef} className="showcase-progress-fill" />
             </div>
@@ -174,7 +174,7 @@ export default function ScrollShowcase({ onOpenGallery }) {
             </span>
             <h2 className="showcase-headline">MOMEN DALAM BINGKAI.</h2>
             <p className="showcase-subcopy">
-              Potongan perjalanan, suasana jalanan, dan bingkai personal yang direkam sepanjang waktu.
+              Dokumentasi perjalanan, potret jalanan, dan arsip visual yang terekam secara autentik.
             </p>
           </div>
 
@@ -183,7 +183,7 @@ export default function ScrollShowcase({ onOpenGallery }) {
             className="showcase-cta-btn"
             onClick={onOpenGallery}
           >
-            <span>LIHAT DOKUMENTASI FOTO</span>
+            <span>JELAJAHI DOKUMENTASI FOTO</span>
             <ArrowUpRight size={16} />
           </button>
         </div>
