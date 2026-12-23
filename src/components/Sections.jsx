@@ -18,21 +18,24 @@ const ABOUT_SLIDES = [
     webp: '/najwan-vespa.webp',
     badge: 'ARSIP PERSONAL',
     label: 'Najwan Farisan',
-    alt: 'Najwan di atas sepeda motor Vespa klasik'
+    alt: 'Najwan di atas sepeda motor Vespa klasik',
+    objectPosition: 'center 38%'
   },
   {
     id: 'music',
     src: '/about-classic-music.jpg',
     badge: 'CLASSIC MUSIC',
     label: 'Musik Klasik & 90-an',
-    alt: 'Turntable vinyl klasik dan pemutar musik era 1990-an'
+    alt: 'Turntable vinyl klasik dan pemutar musik era 1990-an',
+    objectPosition: 'center center'
   },
   {
     id: 'vespa',
     src: '/gallery/vespa-blue-street.jpg',
     badge: 'VESPA KLASIK',
     label: 'Vespa & Classic Scooter',
-    alt: 'Sepeda motor Vespa klasik biru di tepi jalan'
+    alt: 'Sepeda motor Vespa klasik biru di tepi jalan',
+    objectPosition: 'center 76%'
   }
 ];
 
@@ -49,7 +52,7 @@ export default function Sections({ onOpenGallery }) {
     setAboutSlide((prev) => (prev === ABOUT_SLIDES.length - 1 ? 0 : prev + 1));
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('marchelinokurniawan321@gmail.com');
+    navigator.clipboard.writeText('najwanfarisan@gmail.com');
     setCopiedEmail(true);
     setTimeout(() => {
       setCopiedEmail(false);
@@ -416,6 +419,7 @@ export default function Sections({ onOpenGallery }) {
                       src={activeSlide.src}
                       alt={activeSlide.alt}
                       className="about-featured-img"
+                      style={{ objectPosition: activeSlide.objectPosition }}
                       loading="lazy"
                       decoding="async"
                       width="1200"
@@ -606,7 +610,7 @@ export default function Sections({ onOpenGallery }) {
                   onClick={handleCopyEmail}
                   title="Klik untuk menyalin email"
                 >
-                  <span className="kontak-email-val">marchelinokurniawan321@gmail.com</span>
+                  <span className="kontak-email-val">najwanfarisan@gmail.com</span>
                 </button>
                 <span className="kontak-copy-hint" onClick={handleCopyEmail}>
                   {copiedEmail ? 'Copied to clipboard.' : 'Click to copy.'}
