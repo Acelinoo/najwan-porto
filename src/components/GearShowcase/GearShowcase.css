@@ -88,21 +88,29 @@
   will-change: transform, opacity;
 }
 
-.gear-img-wrap {
+.gear-model-wrap {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: var(--bg-studio);
-  border: 1px solid var(--border-light);
-  box-shadow: 0 18px 40px rgba(12, 12, 12, 0.08);
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
 }
 
-.gear-img {
-  width: 100%;
+.gear-svg-model {
+  width: auto;
   height: 100%;
-  object-fit: cover;
+  max-width: 100%;
   display: block;
+  filter: drop-shadow(0 22px 26px rgba(12, 12, 12, 0.22));
+}
+
+.gear-model-canon .gear-svg-model {
+  max-height: 205px;
+}
+
+.gear-model-iphone .gear-svg-model {
+  max-height: 230px;
 }
 
 .gear-card-info {
@@ -145,6 +153,18 @@
   .gear-devices-stage {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+  }
+
+  .gear-model-wrap {
+    height: 160px;
+  }
+
+  .gear-model-canon .gear-svg-model {
+    max-height: 140px;
+  }
+
+  .gear-model-iphone .gear-svg-model {
+    max-height: 160px;
   }
 
   .gear-card-name {

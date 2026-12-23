@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLanguage } from '../../lib/i18n';
+import { CanonG9XModel, IPhone15BlackModel } from './DeviceModels';
 import './GearShowcase.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -127,14 +128,8 @@ export default function GearShowcase() {
         <div className="gear-devices-stage">
           {/* Kiri -> Tengah: Canon PowerShot G9 X */}
           <figure className="gear-card gear-card-canon">
-            <div className="gear-img-wrap">
-              <img
-                src="/gear-canon-g9x.jpg"
-                alt="Kamera Canon PowerShot G9 X"
-                loading="lazy"
-                decoding="async"
-                className="gear-img"
-              />
+            <div className="gear-model-wrap gear-model-canon">
+              <CanonG9XModel className="gear-svg-model" />
             </div>
             <figcaption className="gear-card-info">
               <span className="gear-card-tag">{t.gear.canonTag}</span>
@@ -145,14 +140,8 @@ export default function GearShowcase() {
 
           {/* Kanan -> Tengah: iPhone 15 Hitam */}
           <figure className="gear-card gear-card-iphone">
-            <div className="gear-img-wrap">
-              <img
-                src="/gear-iphone-15.jpg"
-                alt="Apple iPhone 15 Hitam"
-                loading="lazy"
-                decoding="async"
-                className="gear-img"
-              />
+            <div className="gear-model-wrap gear-model-iphone">
+              <IPhone15BlackModel className="gear-svg-model" />
             </div>
             <figcaption className="gear-card-info">
               <span className="gear-card-tag">{t.gear.iphoneTag}</span>
