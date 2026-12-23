@@ -29,10 +29,10 @@ const ABOUT_SLIDES = [
   },
   {
     id: 'vespa',
-    src: '/gallery/vespa-roadside-scenic.png',
+    src: '/gallery/vespa-blue-street.jpg',
     badge: 'VESPA KLASIK',
     label: 'Vespa & Classic Scooter',
-    alt: 'Sepeda motor Vespa klasik di tepi jalan'
+    alt: 'Sepeda motor Vespa klasik biru di tepi jalan'
   }
 ];
 
